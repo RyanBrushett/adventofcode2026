@@ -1,0 +1,11 @@
+plugins:
+  - rubocop-minitest
+
+inherit_gem:
+  standard: config/base.yml
+
+AllCops:
+  TargetRubyVersion: 4.0
+  ParserEngine: prism
+  NewCops: enable
+
