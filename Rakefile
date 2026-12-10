@@ -1,7 +1,7 @@
 require "rake/testtask"
 require "rubocop/rake_task"
 
-Rake::TestTask.new(:test) { |t| t.test_files = FileList["**/*_test.rb"] }
+Rake::TestTask.new(:test) { |t| t.test_files = FileList["day*/**/*_test.rb"] }
 RuboCop::RakeTask.new(:lint) { |t| t.options = ["--format=simple"] }
 
 desc 'Alias => "lint:autocorrect"'
