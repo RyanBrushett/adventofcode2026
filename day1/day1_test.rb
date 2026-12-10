@@ -2,11 +2,11 @@ require "minitest/autorun"
 require_relative "day1"
 
 class Day1Test < Minitest::Test
+  def test_part_one = assert_equal 186276, day_one.part1
 
-  def test_the_tests
-    day_one = Day1.new(input: test_input)
-    refute_empty day_one.part1
-  end
+  def test_part_two = assert_equal 193050, day_one.part2
+
+  def day_one = Day1.new(input: test_input)
 
   def test_input
     <<~TEST_DATA
