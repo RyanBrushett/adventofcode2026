@@ -1,4 +1,6 @@
-hello again!
+# Advent 2026
+
+[![Ruby](https://github.com/RyanBrushett/adventofcode2026/actions/workflows/ruby.yml/badge.svg?branch=main)](https://github.com/RyanBrushett/adventofcode2026/actions/workflows/ruby.yml)
 
 I finally took the time to make a day class that all the specific days inherit from.
 
