@@ -6,7 +6,7 @@ class Day1 < Day
   end
 
   def part2
-    grid
+    lines
   end
 end
 
