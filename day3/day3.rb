@@ -4,28 +4,33 @@ class Day3 < Day
   TARGET_CHAR = "#"
 
   def part1
-    char_coords = Set[]
-    grid.each_with_index do |row, r|
-      row.each_with_index do |cell, c|
-        char_coords << Coordinate.new(r, c) if cell == TARGET_CHAR
+    max_length = lines.first.length - 1
+    char_coord_set.sum do |coord|
+      (1..max_length).count do |side_length|
+        forms_a_square?(coord, side_length)
       end
     end
-
-    square_count = 0
-    char_coords.each do |coord|
-      (1..lines.first.length).each do |side_length|
-        if char_coords.include?(Coordinate.new(coord.r, coord.c + side_length))
-          if char_coords.include?(Coordinate.new(coord.r + side_length, coord.c)) && char_coords.include?(Coordinate.new(coord.r + side_length, coord.c + side_length))
-            square_count += 1
-          end
-        end
-      end
-    end
-
-    square_count
   end
 
   def part2
+  end
+
+  def char_coord_set
+    @char_coords ||= begin
+      grid.each_with_index.flat_map do |row, r|
+        row.each_with_index.filter_map do |cell, c|
+          Coordinate.new(r, c) if cell == TARGET_CHAR
+        end
+      end
+    end.to_set
+  end
+
+  def forms_a_square?(coord, side_length)
+    row_corner = Coordinate.new(coord.r, coord.c + side_length)
+    col_corner = Coordinate.new(coord.r + side_length, coord.c)
+    far_corner = Coordinate.new(coord.r + side_length, coord.c + side_length)
+
+    [row_corner, col_corner, far_corner].all? { |c| char_coord_set.include?(c) }
   end
 end
 
