@@ -64,15 +64,12 @@ def day_tests_from_template(name)
     require_relative "#{name}"
 
     class #{name.capitalize}Test < Minitest::Test
-      def my_day(test_input) = #{name.capitalize}.new(input: input_for_test)
+      def my_day(test_input) = #{name.capitalize}.new(input: test_input)
 
       def test_part_one
       end
 
       def test_part_two
-      end
-
-      def input_for_test
       end
     end
   RUBY
