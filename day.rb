@@ -25,6 +25,10 @@ class Day
     @paragraphs ||= raw_input.strip.split("\n\n")
   end
 
+  Coordinate = Data.define(:r, :c) do
+    def to_s = "#{r}:#{c}"
+  end
+
   def day_name = self.class.name.split("::").last.downcase
 
   def default_input_path
