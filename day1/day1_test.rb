@@ -6,9 +6,9 @@ class Day1Test < Minitest::Test
 
   def test_part_two = assert_equal 193050, day_one.part2
 
-  def day_one = Day1.new(input: test_input)
+  def day_one = Day1.new(input: input)
 
-  def test_input
+  def input
     <<~TEST_DATA
       57
       57
