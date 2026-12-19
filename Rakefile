@@ -60,7 +60,7 @@ end
 
 def day_tests_from_template(name)
   <<~RUBY
-    require "minitest/autorun"
+    require_relative "../test/test_helper"
     require_relative "#{name}"
 
     class #{name.capitalize}Test < Minitest::Test
