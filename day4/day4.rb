@@ -1,35 +1,25 @@
 require_relative "../day"
 
 class Day4 < Day
-  def part1
-    lines.sum { |line| instruction_count(line) }
-  end
+  def part1 = lines.sum { |line| shortest_cycle_length(line) }
 
-  def part2
-    instruction_count(one_big_line)
-  end
+  def part2 = shortest_cycle_length(one_big_line)
 
-  def instruction_count(line)
+  private
+
+  def shortest_cycle_length(line)
     chars = line.chars
-    instruction_length = 1
-    while instruction_length <= line.length
-      done = (0...instruction_length).all? do |slot|
-        letters = letters_for_slot(chars, instruction_length, slot)
-        letters = remove(letters, "?")
-        letters.all?(letters.first)
+    (1..line.length).each do |cycle_length|
+      cache = {}
+      fits = chars.each_with_index.all? do |char, i|
+        slot = i % cycle_length
+        next true if char == "?"
+        cache[slot] ||= char
+        cache[slot] == char
       end
-      break if done
-      instruction_length += 1
+
+      return cycle_length if fits
     end
-    instruction_length
-  end
-
-  def remove(list, char)
-    list.reject { |l| l == char }
-  end
-
-  def letters_for_slot(chars, instruction_length, slot)
-    chars.each_with_index.filter { |v, i| i % instruction_length == slot }.map(&:first)
   end
 end
 
