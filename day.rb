@@ -21,6 +21,10 @@ class Day
     @grid ||= lines.map(&:chars)
   end
 
+  def one_big_line
+    lines.join.delete("\n")
+  end
+
   def paragraphs
     @paragraphs ||= raw_input.strip.split("\n\n")
   end

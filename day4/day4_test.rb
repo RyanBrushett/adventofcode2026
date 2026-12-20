@@ -11,6 +11,7 @@ class Day4Test < Minitest::Test
   end
 
   def test_part_two
+    assert_equal 16, my_day(part_two_test_data).part2
   end
 
   def part_one_test_data
@@ -28,5 +29,24 @@ class Day4Test < Minitest::Test
         ???
       TEST_DATA
     ]
+  end
+
+  def part_two_test_data
+    <<~TEST_DATA
+      rro??
+      ?g
+      ?g???
+      ??r?????
+      ??g?
+      ??
+      yy?v?o
+      ???v
+      b?g??
+      ?y??v?or
+      ????r?o
+      ??
+      ?????
+      ?r??v?r
+    TEST_DATA
   end
 end
