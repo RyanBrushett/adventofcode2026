@@ -1,6 +1,7 @@
 require "rake/testtask"
 require "rubocop/rake_task"
 
+# These tests seem slower with zjit so it's not enabled
 Rake::TestTask.new(:test) { |t| t.test_files = FileList["day*/**/*_test.rb"] }
 RuboCop::RakeTask.new(:lint) { |t| t.options = ["--format=simple"] }
 
@@ -17,7 +18,8 @@ task :run, [:dir] do |_, args|
   day_files = Dir.glob(dir_pattern).reject { |f| f.end_with?("_test.rb") }
   abort if day_files.empty?
 
-  day_files.sort.each { |file| ruby file }
+  # Day run seems a lot faster with zjit
+  day_files.sort.each { |file| ruby "--zjit", file }
 end
 
 desc "Bootstrap a new day"
