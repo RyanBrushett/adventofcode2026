@@ -9,6 +9,9 @@ class Day5Test < Minitest::Test
   end
 
   def test_part_two
+    skip "Still figuring this one out"
+
+    assert_equal 35332647, my_day(part_one_test_input).part2
   end
 
   def test_parse_button
@@ -19,6 +22,12 @@ class Day5Test < Minitest::Test
       assert_equal 1, day.buttons.length, "#{td.input}: expected exactly one button"
       assert_equal td.expected, day.buttons.first.name, "#{td.input}: wrong button"
     end
+  end
+
+  def test_part_two_small_input
+    skip "Still figuring this one out"
+
+    assert_equal 1, my_day("[9] [*9]").part2
   end
 
   PARSE_CASES = [

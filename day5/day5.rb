@@ -26,6 +26,11 @@ class Day5 < Day
   end
 
   def part2
+    numbers_we_can_make = Set.new.add(0)
+    lines.each do |line|
+      line.split(" ").each { |btn| parse_button(btn) }
+    end
+    numbers_we_can_make.map(&:to_i).sum
   end
 
   Button = Struct.new(:name, :action) do
